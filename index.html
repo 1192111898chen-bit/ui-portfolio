@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN" data-track="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ddede2"><meta name="robots" content="noindex,nofollow">
+<title>陈璟昂 · UI 与体验设计</title>
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="computer" viewBox="0 0 44 42"><g transform="rotate(-25 22 21)" fill="#ff8759" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><circle cx="22" cy="21" r="14.9"/><path fill="#fff5ce" d="M7.6 17Q1 18 1 21C1 29 43 29 43 21Q43 18 36.4 17L36.8 20C40 24 4 24 7.2 20Z"/><path d="M14 16Q20 18 30 15M20 31L27 30" fill="none" stroke-width="1.2"/><path d="M39 2L40 6 44 7 40 8 39 12 38 8 34 7 38 6Z" stroke-width="1.2"/></g></symbol>
+<symbol id="truck" viewBox="0 0 32 23"><g stroke-linejoin="round" stroke-width="1.8"><path fill="#ff7146" d="M2 18V5Q2 3 4 3H21L25 10H28L30 12V18Z"/><path fill="#fff4d1" d="M2 11V5Q2 3 4 3H21L25 11Z"/><path d="M13 3V11"/><circle cx="8" cy="18" r="3.5" fill="#fff4d1"/><circle cx="24" cy="18" r="3.5" fill="#fff4d1"/></g></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M5 8c4-3 17-2 17 4S8 19 3 15q-3-2 0-5m0 5 5-1m-5 1 1 5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="heart" viewBox="0 0 13 12"><path fill="currentColor" stroke="none" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 13h8m-8 4h6" stroke-linejoin="round"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 1v14m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+<symbol id="sparkle" viewBox="0 0 28 28"><path stroke="none" fill="currentColor" d="M12 0h4v8h4v4h8v4h-8v4h-4v8h-4v-8H8v-4H0v-4h8V8h4z"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><path d="M7 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2" stroke-linecap="round"/><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M12 13h5m-5 4h3" stroke-linecap="round"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12H21"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.7A9 9 0 1 1 10.2 3a7.7 7.7 0 0 0 10.8 10.7Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H3V2h13v3"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16m0-16L4 20"/></symbol>
+<symbol id="spark" viewBox="0 0 80 80"><path fill="currentColor" stroke="none" d="M39 0h2c3 23 14 35 39 39v2C55 45 44 56 41 80h-2C35 56 24 45 0 41v-2C24 35 35 23 39 0Z"/></symbol>
+<symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 10L21 15M16 15L21 10"/></symbol>
+<symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8.5Q20 12 16 15.5M18.5 5.5Q25 12 18.5 18.5"/></symbol>
+</defs></svg>
+<audio id="score" loop preload="none" src="art/orbital-postcard.m4a"></audio>
+<dialog id="launch" aria-labelledby="launchLabel">
+ <div class="missionSky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="launchTop">
+  <div class="brand"><svg aria-hidden="true"><use href="#computer"/></svg></div>
+  <button id="skipLaunch"><span>跳过</span></button>
+ </div>
+ <div class="approach" tabindex="-1" autofocus>
+  <div class="orbDiagram">
+   <svg class="orbitArt" viewBox="0 0 440 440" aria-hidden="true">
+    <defs>
+     <clipPath id="sunPlate"><circle cx="220" cy="220" r="136"/></clipPath>
+     <pattern id="printShade" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(33)"><path d="M0 0V4" stroke="#662c49" stroke-width="1.5"/></pattern>
+     <path id="sparkW" d="M0 -14 Q1 -1 11 0 Q1 1 0 14 Q-1 1 -11 0 Q-1 -1 0 -14Z" fill="#fffde7" stroke="none"/>
+    </defs>
+    <g fill="none" stroke="#29233d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+     <g transform="translate(65 92) rotate(-20)">
+      <circle r="21" fill="#ffde86"/><path d="M-12 0Q10 7 19 -2M-13 10L-2 12M1 -13L6 -14" stroke="#da7649"/>
+      <path d="M-20-3C-49 2-31 10 4 9S48-1 20-3L21 0C38 3 9 5 0 5S-37 2-21 0Z" fill="#fff3d4"/>
+     </g>
+     <g transform="translate(378 330)"><circle r="13" fill="#a891d3"/><path d="M-12-3Q0 2 9-9Q15 4 3 12" fill="url(#printShade)" stroke="none"/></g>
+     <use href="#sparkW" x="354" y="78"/><use href="#sparkW" x="65" y="316"/>
+     <circle cx="220" cy="220" r="171" fill="#fff2c9" stroke-width="2"/>
+     <circle cx="220" cy="220" r="161" fill="#a2dece" stroke-width="1.8"/>
+     <circle id="lap" cx="220" cy="220" r="166" transform="rotate(-90 220 220)" stroke="#ef5938" stroke-width="7" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+     <g id="checks"></g>
+     <g clip-path="url(#sunPlate)">
+      <path fill="#ffedbb" d="M79 78H364V365H79Z"/>
+      <circle cx="245" cy="178" r="71" fill="#fa7654"/>
+      <path d="M174 171Q213 179 256 148T315 128M176 186Q230 195 259 163T330 136M161 201Q217 214 269 185T340 165" stroke="#d64a45" stroke-width="10"/>
+      <path d="M180 142Q210 156 266 111M196 180Q236 187 284 144" stroke="#ffb279" stroke-width="3"/>
+      <g fill="#fffcde" stroke="#70485a" stroke-width="1.2">
+       <path d="M77 172H134Q137 163 147 165Q158 147 175 162Q186 161 189 168L221 171L146 174H77ZM267 198H284Q286 190 296 193Q306 178 321 188Q333 185 336 196H374V200Z"/>
+      </g>
+      <use href="#sparkW" x="270" y="130"/><use href="#sparkW" transform="translate(151 130) scale(.57)"/>
+      <path fill="#df6654" d="M51 240L110 181 124 180 130 198 149 204 176 233 202 229 240 239 261 224 265 206 284 206 295 224 314 219 335 187 370 183 370 303H64Z"/>
+      <path d="M82 238Q175 222 240 241T380 230V354H65Z" fill="#f8a561"/>
+      <path d="M89 218L145 200L159 205 165 239 191 258 90 271Z" fill="#b25453"/>
+      <path d="M123 231L135 203L144 205 150 237 160 249 153 251 124 245Z" fill="#ffad67"/>
+      <path d="M292 242L295 215 310 207 316 214 315 231 321 238 324 225 338 220 361 222 369 248 346 269Z" fill="#f98a55"/>
+      <path d="M315 232L321 238 314 256 307 251 309 214 315 214ZM339 220L334 254 352 259 361 221Z" fill="#a45156"/>
+      <path d="M127 211L142 214 158 211M128 216L144 219M301 225L313 221M339 228L351 228" stroke-width="1"/>
+      <path d="M71 287Q187 205 383 275L381 370H68Z" fill="#ff9050"/>
+      <path d="M241 244C194 259 340 262 244 292S212 350 252 367L172 364C101 298 323 279 252 262Q222 257 241 244Z" fill="#ffda91" stroke="#a05249" stroke-width="1.2"/>
+      <g stroke="#773749" stroke-width="1.2"><path d="M267 299l42-5m-28-3 16-2m-21 19 39-8m-198-18 20 2m-10-6 17 3m36-14 30 1m-17-4h16m23 54 23-4m-23 10 34-7M116 264l15-2M268 269l25 4"/></g>
+      <g transform="translate(205 242)">
+       <path fill="#a35a65" stroke="none" d="M-7 1L50-1 37 3 11 6Z"/>
+       <path d="M-19 1L-12-39H12L18 1Z" fill="#ffefc6"/>
+       <path d="M-16-24H16V-17H-16Z" fill="#53445a"/>
+       <path d="M-6-17V-24M6-17V-24" stroke="#fee0a8"/>
+       <path d="M0-40V-62M0-62L23-58 0-53Z" fill="#ea4531"/>
+       <path d="M-24-28Q-24-36-15-36Q0-57 15-36Q24-36 24-28Z" fill="#fff5cc"/>
+       <path d="M-22-29H22V-24H-22Z" fill="#ed6840"/><path d="M-4 0V-8Q0-14 4-8V0Z" fill="#412d46"/>
+      </g>
+      <g fill="#369e91"><path d="M154 267Q130 233 148 244L157 261Q152 218 164 224T160 264Q170 237 175 245T162 269Z"/>
+       <path d="M303 280Q280 252 292 257L306 272Q300 240 313 246T310 273Q324 252 326 267L312 282Z"/></g>
+      <path d="M346 168Q364 306 150 351L292 373 388 312Z" fill="url(#printShade)" stroke="none"/>
+     </g>
+     <circle cx="220" cy="220" r="136" stroke-width="2.2"/>
+     <g id="miniCar" transform="translate(220 52)">
+      <g id="carBody">
+       <path d="M-17-14L-22-48M-22-48L-40-44-21-39Z" fill="#f14939" stroke-width="2"/>
+       <path d="M-25-4V-28Q-25-31-21-31H9L20-19 27-18 29-7 26-4Z" fill="#ff7843" stroke-width="2.3"/>
+       <path d="M-25-16V-29L-21-31H10L20-18V-16Z" fill="#fff6d7"/><path d="M-19-27H-6V-20H-19ZM-1-27H8L14-20H-1Z" fill="#493a55"/>
+       <path d="M-18-35H6V-31H-18Z" fill="#7a8bc6"/><path d="M-10-35V-31M-2-35V-31"/>
+       <path d="M-29-19H-25V-8H-29Z" fill="#302c46"/><path d="M24-14H29V-10H24Z" fill="#ffec7c"/>
+      </g>
+      <g fill="#322943"><circle cx="-15" cy="-5" r="7.4"/><circle cx="17" cy="-5" r="7.4"/></g>
+      <g fill="#ffdd8e"><circle cx="-15" cy="-5" r="3.9"/><circle cx="17" cy="-5" r="3.9"/></g>
+      <path d="M-34-10H-50M-39-16H-59M-37-22H-47"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="loadReadout">
+   <span id="launchLabel">星球加载中</span><span class="loadNum" id="loadNum" role="progressbar" aria-labelledby="launchLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span>
+  </div>
+  <button class="soundButton startSound" aria-pressed="false"><svg><use href="#soundOff"/></svg><span>开启音乐</span></button>
+ </div>
+</dialog>
+<script src="intro.js"></script>
+<main id="main">
+<header class="top">
+ <a class="brand" href="#home" aria-label="Portfolio"><svg aria-hidden="true"><use href="#computer"/></svg></a>
+ <nav><a href="#home" data-i="home">首页</a><a href="#work" data-i="work">作品</a><a href="#about" data-i="about">关于我</a></nav>
+ <div class="controls"><button type="button" class="soundButton" aria-label="开启音乐" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button><button class="language" data-label="switch"><span lang="zh-CN">中</span><i>/</i><span lang="en">EN</span></button><button class="contact" data-contact><span data-i="contact">联系我</span></button>
+ <button id="hamb" aria-expanded="false" aria-controls="mobileNav" data-label="menu"><b></b><b></b></button></div>
+ <div id="mobileNav" hidden><a href="#home" data-i="home"></a><a href="#work" data-i="work"></a><a href="#about" data-i="about"></a><button data-contact data-i="contact"></button></div>
+</header>
+<section id="home" aria-labelledby="title">
+ <div class="sky" aria-hidden="true">
+ <svg class="gas" viewBox="0 0 500 500" fill="none">
+ <defs><clipPath id="orbClip"><circle cx="250" cy="250" r="247"/></clipPath><pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path stroke="#642d54" stroke-opacity=".4" d="M0 0V4"/></pattern></defs>
+ <g clip-path="url(#orbClip)" transform="rotate(-23 250 250)">
+ <circle cx="250" cy="250" r="247" fill="#fc7451"/>
+ <path d="M-10 16Q150 80 294 57T555 80V159C405 75 361 134 223 121S39 124 -10 69M0 174Q92 144 193 168T369 186T528 139V178C364 233 277 212 119 180Q46 173 0 192M0 204C112 158 218 279 407 211S490 214 522 215V362Q401 401 289 361T0 306" fill="#d94843"/>
+ <path d="M-5 298C92 267 144 291 239 311S484 364 523 314V353Q444 401 285 366T-5 337M0 390Q159 386 275 420T544 400V470H0" fill="#fda272"/>
+ <path d="M-5 316C137 299 154 335 241 340S476 392 552 329M-3 193Q98 167 213 202T523 176M0 55Q212 105 310 94T550 122" stroke="#ffbf94" stroke-width="5"/>
+ <g transform="translate(171 239) rotate(9)"><ellipse rx="99" ry="56" fill="#f67b58"/><ellipse rx="78" ry="43" fill="#c84846"/><path d="M-107 2C-81 54 97 88 95 1C92 -59 -58 -59 -58 -6C-58 22 45 39 49 -1C50 -18 4 -29 -13 -13" stroke="#ffb886" stroke-width="6"/></g>
+ <path d="M350 -5Q568 316 85 490L341 538 559 406V-7Z" fill="#a43756" opacity=".32"/><path d="M350 -5Q568 316 85 490L341 538 559 406V-7Z" fill="url(#etch)"/>
+ </g><circle cx="250" cy="250" r="247" stroke="#67354d" stroke-width="1.6"/></svg>
+ <i class="satellite"></i><i class="satellite far"></i><i class="oval"></i><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div><svg class="glint g1"><use href="#sparkle"/></svg><svg class="glint g2"><use href="#sparkle"/></svg><svg class="glint g3"><use href="#sparkle"/></svg></div>
+ <div class="intro">
+  <h1 id="title"><span>Hi, I<b class="apos">'</b>m </span><span>Jing<b class="apos">'</b>ang </span><span>Chen</span><svg aria-hidden="true"><use href="#heart"/></svg></h1>
+  <p data-i="role"></p>
+  <div class="actions"><a href="#work" class="go"><span data-i="explore"></span></a><button id="drive"><svg><use href="#truck"/></svg><span data-i="drive"></span></button></div>
+ </div>
+ <div id="island"><div class="ground"></div><img id="poster" src="art/island.png" alt=""><canvas id="world3d" data-label="drag"></canvas><div class="pins" hidden><button data-stop="0">01</button><button data-stop="1">02</button><button data-stop="2">03</button><button data-stop="3">04</button><button data-stop="4">05</button><button data-stop="5">06</button></div></div>
+ <div class="edge">
+ <a href="#work" class="scroll"><svg><use href="#down"/></svg><span>SCROLL</span></a>
+ <div class="orbit"><svg><use href="#rotate"/></svg><span data-i="drag"></span><button id="homeCam" data-label="resetCam"><svg><use href="#computer"/></svg></button></div></div>
+ <div id="mapUI" hidden><button type="button" class="soundButton" aria-label="开启音乐" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button>
+  <button id="exit"><svg class="backArrow"><use href="#right"/></svg><span data-i="leave"></span></button>
+  <button id="atlas" aria-pressed="false"><svg><use href="#computer"/></svg><span data-i="atlas">星球地图</span></button>
+ <div class="pilot"><button data-move="left" data-label="left"><svg class="backArrow"><use href="#right"/></svg></button><button data-move="right" data-label="right"><svg><use href="#right"/></svg></button><button data-move="down" data-label="reverse"><svg><use href="#down"/></svg></button><button data-move="up" data-label="forward"><svg class="backArrow"><use href="#down"/></svg></button></div>
+ <span class="driveHint" data-i="steer"></span>
+  <div class="dock"><button class="prev" data-label="prev"><svg class="backArrow"><use href="#right"/></svg></button><a class="selectedProject" href="#project/reelshort"><img alt=""><span><small></small><b aria-live="polite"></b></span></a><button class="forward" data-label="next"><svg><use href="#right"/></svg></button></div>
+ </div>
+</section>
+<section id="work" aria-labelledby="workTitle" data-mode="orbit">
+ <svg class="horizon" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--paper)" stroke="none" d="M0 59Q720 -48 1440 59v2H0Z"/><path d="M0 59Q720 -48 1440 59" vector-effect="non-scaling-stroke"/></svg>
+ <div class="sectionHead">
+  <h2 id="workTitle"><span data-i="selected">精选作品</span><sup>06</sup></h2>
+  <div class="view">
+   <button data-style="orbit" data-label="orbit" aria-pressed="true" aria-controls="gallery"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="8.5" y="4" width="11" height="16" rx="1.8"/><path d="M5.7 5.7 2 7v10l3.7 1.3M22.3 5.7 26 7v10l-3.7 1.3"/></svg></button>
+   <button data-style="flip" data-label="flip" aria-pressed="false" aria-controls="gallery"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="5" y="6.6" width="18" height="10.8" rx="1.8"/><path d="M7 3h14M7 21h14"/></svg></button>
+  </div>
+ </div>
+ <div id="gallery">
+  <div id="projects" role="group" aria-labelledby="workTitle">
+   <canvas id="ribbon" aria-hidden="true"></canvas>
+  </div>
+  <div class="workIndex"></div>
+  <div class="galleryBar">
+   <button id="prevWork" data-label="prev"><svg class="backArrow" aria-hidden="true"><use href="#right"/></svg></button>
+   <a id="workNow" href="#project/reelshort"><h3 aria-live="polite" aria-atomic="true"></h3></a>
+   <button id="nextWork" data-label="next"><svg aria-hidden="true"><use href="#right"/></svg></button>
+  </div>
+  <div class="road"><svg aria-hidden="true"><use href="#truck"/></svg></div>
+ </div>
+</section>
+<section id="about" aria-labelledby="me">
+ <div class="portrait">
+  <div class="lanyard">
+   <div class="strap" aria-hidden="true"></div>
+   <button type="button" class="pass" aria-pressed="false" data-label="togglePass">
+    <span class="passRotor">
+     <span class="passFace passPhoto">
+      <img src="art/person.jpeg" loading="lazy" draggable="false" alt="陈璟昂">
+      <span class="flipHint"><svg aria-hidden="true"><use href="#cards"/></svg><span data-i="seeTools">设计工具</span></span>
+      <svg class="inkStroke" viewBox="0 0 166 65" aria-hidden="true"><path d="M6 49C34 14 80 -6 77 16S51 62 91 52C115 46 139 26 161 9" stroke-width="8"/><path d="M1 48C31 13 80 -9 80 15C80 30 53 61 98 47Q123 39 161 6M12 54C37 24 78 3 75 21S50 65 95 55Q129 46 164 11" stroke-width="1.5"/></svg>
+      <svg class="passStamp" viewBox="0 0 100 91" aria-hidden="true"><g stroke="#fff8e6" stroke-width="11" stroke-linejoin="round" fill="#fff8e6"><path d="M43 7C50 35 52 37 77 42C51 48 48 52 43 82C37 53 34 48 8 42C34 35 37 33 43 7Z"/><path d="M80 8L83 17L93 20L83 23L80 33L76 23L66 20L76 17Z"/></g>
+       <g stroke="#292238" stroke-width="2.8" stroke-linejoin="round"><path fill="#ffcc49" d="M43 7C50 35 52 37 77 42C51 48 48 52 43 82C37 53 34 48 8 42C34 35 37 33 43 7Z"/><path d="M43 27L46 40L58 42L46 45L43 60L40 45L27 42L40 40Z" fill="#fff9e0" stroke="none"/><path fill="#ff865a" d="M80 8L83 17L93 20L83 23L80 33L76 23L66 20L76 17Z"/></g></svg>
+     </span>
+     <span class="passFace passTools" aria-hidden="true">
+      <span class="kitTitle"><span data-i="toolkit">设计工具</span><svg aria-hidden="true"><use href="#computer"/></svg></span>
+      <span class="toolSet" id="passInfo">
+       <span><strong data-i="interface">界面</strong><span>Figma</span></span>
+       <span><strong data-i="graphics">视觉</strong><span>Photoshop · Illustrator</span></span>
+       <span><strong data-i="motion">动效</strong><span>After Effects</span></span>
+       <span><strong>3D</strong><span>Blender · Cinema 4D<br>Unreal Engine</span></span>
+       <span><strong>AI</strong><span>ChatGPT · Midjourney</span></span>
+      </span>
+      <span class="flipHint"><svg aria-hidden="true"><use href="#cards"/></svg><span data-i="seePhoto">返回照片</span></span>
+      <svg class="passCar" aria-hidden="true"><use href="#truck"/></svg>
+     </span>
+    </span>
+   </button>
+   <svg class="clasp" aria-hidden="true" viewBox="0 0 90 120">
+    <g stroke="#292238" stroke-width="2.6" stroke-linejoin="round">
+     <path fill="#a9a6bb" d="M16 4H74V19Q74 44 45 44T16 19ZM23 10V19Q23 36 45 36T67 19V10Z" fill-rule="evenodd"/>
+     <path stroke="#fffdf2" stroke-width="2.3" d="M19 14V20Q20 32 30 37M71 14V21Q70 28 65 32"/>
+     <rect x="22" y="2" width="46" height="21" rx="3" fill="#ff8053"/>
+     <path d="M27 9H63M27 14H63" stroke="#b34436" stroke-width="1.3" stroke-dasharray="3 2"/>
+     <rect x="37" y="32" width="16" height="27" rx="6" fill="#c1c1d3"/>
+     <path d="M41 36V49" stroke="#fffdf2" stroke-width="3"/>
+     <rect x="32" y="50" width="26" height="9" rx="3" fill="#e9e9ef"/>
+     <path d="M39 59H51L58 69V102Q58 113 46 113H44Q33 113 33 101V88H40V100Q40 106 46 106T51 100V73L39 69Z" fill="#9795aa"/>
+     <path d="M38 59H50V72L42 90H31V77L38 69Z" fill="#d8dbe8"/>
+     <path d="M38 63V72L34 79V86M55 74V99M37 96V102Q37 109 46 109" stroke="#fffef5" stroke-width="2.5"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <div class="profile"><h2 id="me" data-i="about">关于我</h2><p data-i="bio"></p>
+ <div class="education"><div><span data-i="cityu"></span><small data-i="ma"></small></div><div><span data-i="ju"></span><small data-i="ba"></small></div></div>
+ <div class="cvrow"><a class="plain cv" target="_blank" rel="noopener" href="resume/ui.pdf"><svg><use href="#file"/></svg><span data-i="cv"></span></a><a class="save" download="陈璟昂_UI设计实习生_立即到岗.pdf" href="resume/ui.pdf" data-label="download"><svg><use href="#save"/></svg></a></div>
+ </div>
+</section>
+<footer><a class="brand" href="#home"><svg><use href="#computer"/></svg><span>Jing’ang Chen</span></a><a href="#home"><span data-i="top"></span><svg class="up"><use href="#down"/></svg></a></footer>
+</main>
+<section id="case" hidden>
+ <div class="bar"><a href="#work" class="back"><svg class="backArrow"><use href="#right"/></svg><span data-i="back"></span></a><h2 id="current" tabindex="-1"></h2><div class="tools"><button type="button" class="soundButton" aria-label="开启音乐" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button><button class="language" data-label="switch"><span lang="zh-CN">中</span><i>/</i><span lang="en">EN</span></button><button id="resize" data-label="enlarge"><svg><use href="#zoom"/></svg></button><a id="live" href="https://berber810.github.io/una-website/" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#web"/></svg><span data-i="live"></span></a></div><div class="progress"></div></div>
+ <div class="paper"><article id="images"></article></div>
+ <a id="visitMobile" href="https://berber810.github.io/una-website/" class="plain" target="_blank" rel="noopener" hidden><span data-i="live"></span></a>
+ <div class="nextline"><a href="#work"><svg class="backArrow"><use href="#right"/></svg><span data-i="back"></span></a><a id="next" href="#work"><small data-i="next"></small><b></b><svg><use href="#right"/></svg></a></div>
+</section>
+<dialog id="reach" aria-labelledby="hello"><form method="dialog"><button class="dismiss" data-label="close"><svg><use href="#close"/></svg></button></form><h2 id="hello" data-i="contact"></h2><div class="mail"><a href="mailto:15875406592@163.com">15875406592@163.com</a><button id="copyMail" data-label="copy"><svg><use href="#copy"/></svg></button></div><a class="plain" href="mailto:15875406592@163.com"><span data-i="send"></span></a><span class="notice" role="status"></span></dialog>
+<div id="planetPointer" aria-hidden="true" hidden>
+ <span class="comet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+ <span class="aura"></span>
+ <svg class="pointerTip" viewBox="0 0 14 14"><path d="M7 1Q7.8 6.2 13 7Q7.8 7.8 7 13Q6.2 7.8 1 7Q6.2 6.2 7 1Z" fill="#fff4a1" stroke="#292238" stroke-linejoin="round" stroke-width="1.45"/></svg>
+ <svg viewBox="0 0 36 34" class="pointerOrb">
+  <g transform="rotate(-29 18 17)" stroke="#292238" stroke-linejoin="round" stroke-width="1.85">
+   <circle cx="18" cy="17" r="11.2" fill="#ff7750"/>
+   <path fill="#ffad61" stroke="none" d="M7.9 16.2A10.25 10.25 0 0 1 25.5 10Q24 17 7.9 16.2Z"/>
+   <path fill="#fff8d8" d="M7.4 13C3.5 13.9 1 15.7 1 17.9C1 24.9 35 24.9 35 17.9C35 15.7 32.5 13.9 28.6 13L29.3 16.5C33.2 19.5 2.8 19.5 6.7 16.5Z"/>
+   <path d="M12.8 12.1Q14.7 9.7 18.3 9.5" stroke="#fff8d8" stroke-width="2.25" stroke-linecap="round"/>
+  </g>
+ </svg>
+</div>
+<script src="covers.js"></script>
+<script src="island.min.js"></script>
+<script src="app.js"></script>
+</body></html>
+

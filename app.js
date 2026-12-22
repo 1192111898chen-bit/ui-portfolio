@@ -14,17 +14,24 @@ const heights=[1080,1080,1080,1440,1080,1080,1080,1080,1080,4320,3240,2160,1080,
 const fmt=n=>String(n).padStart(2,'0');
 function asset(path){return path}
 const copy={
+ guideTitle:['驾驶指南','How to drive'],startDrive:['出发','Start driving'],
+ throttle:['前进 / 倒车','Drive forward / reverse'],steering:['左转 / 右转','Steer left / right'],
+ openStop:['查看当前作品','Open the current project'],
+ swipeDrive:['按住上滑前进，下滑倒车','Hold and slide up to drive or down to reverse.'],
+ swipeTurn:['左右滑动控制方向','Slide left or right to steer.'],
+ tapStop:['轻点底部卡片查看作品','Tap the card to view the project.'],
+ touchCanvas:['按住画面，上下滑动前进或倒车，左右滑动转向','Hold and slide up or down to drive, left or right to steer.'],
  togglePass:['翻转工牌，查看照片或设计工具','Flip pass between portrait and design tools'],
  seeTools:['查看工具','View tools'],seePhoto:['返回照片','View photo'],toolkit:['设计工具','Design tools'],
  interface:['界面','UI'],graphics:['视觉','Visual'],motion:['动效','Motion'],
- atlas:['星球地图','Planet map'],ride:['返回驾驶','Resume drive'],forward:['前进','Accelerate'],reverse:['倒车','Reverse'],left:['左转','Left'],right:['右转','Right'],driveCanvas:['方向键或 WASD 驾驶，M 查看地图，回车查看作品','Drive with arrows or WASD, M for map, Enter for project'],
- drive:['开车探索','Explore'],drag:['拖动旋转星球','Drag to rotate'],resetCam:['重置视角','Reset view'],leave:['退出探索','Exit drive'],steer:['方向键驾驶 · 回车看作品','Arrows to drive · Enter to open'],toMap:['返回地图','Back to map'],prev:['上一个项目','Previous project'],cv:['查看简历','View résumé'],download:['下载简历','Download résumé'],preview:['切换预览','Change preview'],open:['查看项目','Open project'],
+ atlas:['星球地图','Planet map'],ride:['返回驾驶','Resume drive'],driveCanvas:['方向键或 WASD 驾驶，M 查看地图，回车查看作品','Drive with arrows or WASD, M for map, Enter for project'],
+ drive:['开车探索','Explore'],drag:['拖动旋转星球','Drag to rotate'],resetCam:['重置视角','Reset view'],leave:['退出探索','Exit drive'],toMap:['返回地图','Back to map'],prev:['上一个项目','Previous project'],cv:['查看简历','View résumé'],download:['下载简历','Download résumé'],preview:['切换预览','Change preview'],open:['查看项目','Open project'],
  home:['首页','Home'],work:['作品','Work'],about:['关于我','About me'],contact:['联系我','Contact'],name:['陈璟昂','Jing’ang Chen'],
  role:visual?['AI 视觉设计师','AI Visual Designer']:['UI 与体验设计师','UI / UX Designer'],
  explore:['查看作品','View work'],selected:['精选作品','Selected work'],cityu:['香港城市大学','City University of Hong Kong'],ma:['创意媒体硕士','MA Creative Media'],ju:['江南大学','Jiangnan University'],ba:['公共艺术设计','Public Art Design'],
  bio:visual?['我是陈璟昂。我喜欢把熟悉的东西放进新场景，比如把露天影院搬到另一颗星球。做视觉设计时，我会从品牌和受众出发，用三维、插画和 AI 尝试不同的构图与质感。','I’m Jing’ang Chen. I like putting familiar objects in unexpected places, like a drive-in cinema on a distant planet. I start with the brand and its audience, then explore composition and texture through 3D, illustration and AI.']:
  ['我是陈璟昂。我喜欢把复杂的业务需求拆成用户每一步要做的选择，再用交互原型验证。我也会用 AI 和代码做设计工具，帮团队减少重复操作。','I’m Jing’ang Chen. I break down business requirements into the choices people make at each step, then test those choices with interactive prototypes. I also use AI and code to build tools that save my team repetitive work.'],
- top:['回到顶部','Back to top'],back:['返回作品','All work'],next:['下一个项目','Next project'],live:['访问网站','Visit site'],send:['写邮件','Send email'],copy:['复制邮箱地址','Copy email address'],copied:['邮箱已复制','Email copied'],select:['已选中邮箱，请手动复制','Email selected. Copy it with your keyboard.'],close:['关闭','Close'],menu:['打开菜单','Open menu'],switch:['Switch to English','切换至中文'],orbit:['横向环廊','Curved gallery'],flip:['纵向翻卡','Flip deck'],night:['切换到夜景','Switch to night'],day:['切换到日景','Switch to day'],enlarge:['放大画板','Enlarge artwork'],shrink:['恢复原比例','Fit to screen'],board:['画板','Artboard'],portfolio:['作品集','Portfolio']
+ top:['回到顶部','Back to top'],back:['返回作品','All work'],next:['下一个项目','Next project'],live:['访问网站','Visit site'],send:['写邮件','Send email'],copy:['复制邮箱地址','Copy email address'],copied:['邮箱已复制','Email copied'],select:['已选中邮箱，请手动复制','Email selected. Copy it with your keyboard.'],close:['关闭','Close'],menu:['打开菜单','Open menu'],switch:['Switch to English','切换至中文'],night:['切换到夜景','Switch to night'],day:['切换到日景','Switch to day'],enlarge:['放大画板','Enlarge artwork'],shrink:['恢复原比例','Fit to screen'],board:['画板','Artboard'],portfolio:['作品集','Portfolio']
 };
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let lang='zh', active=null, selected=null, zoom=false;
@@ -126,12 +133,12 @@ function makeRibbon(canvas,cards){
  };
 }
 const thumbs=[];
-const work=$('#work'),stage=$('#projects'),ribbon=$('#ribbon'),road=$('.road'),indexLinks=$('.workIndex');
+const work=$('#work'),stage=$('#projects'),ribbon=$('#ribbon'),road=$('.road');
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const count=projects.length,wrap=x=>((x%count)+count)%count,relative=x=>wrap(x+count/2)-count/2;
-const cards=[],stops=[],links=[];
-let mode='orbit',chosen=0,turn=0,goal=0,hand=null,ignoreClick=0,drawRibbon=null;
-let frame=0,prevTime=0,reveal=0,entry=0,modeStart=0,dimensions=null;
+const cards=[],stops=[];
+let chosen=0,turn=0,goal=0,hand=null,ignoreClick=0,drawRibbon=null;
+let frame=0,prevTime=0,reveal=0,entry=0,dimensions=null;
 function renderGallery(){
  for(const p of projects){
   const a=document.createElement('a'),im=new Image(),cover=document.createElement('span');
@@ -139,12 +146,6 @@ function renderGallery(){
   im.alt='';im.width=960;im.height=540;im.draggable=false;
   im.src=window.localCovers?.[p.i]||asset('works/'+fmt(p.pages[0])+'-c.webp');
   cover.className='cover';cover.append(im);a.append(cover);stage.append(a);cards.push(a);thumbs.push(im);
-  const link=document.createElement('a');
-  link.href=a.hash;link.innerHTML='<small>'+fmt(p.i+1)+'</small><span></span>';
-  link.style.setProperty('--tone',getComputedStyle(a).getPropertyValue('--tone'));
-  link.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&chosen!==p.i)choose(p.i)});
-  link.onfocus=()=>{if(chosen!==p.i)choose(p.i)};
-  indexLinks.append(link);links.push(link);
   const stop=document.createElement('button');stop.style.left=(100*p.i/(count-1))+'%';
   stop.onclick=()=>choose(p.i);road.append(stop);stops.push(stop);
   a.onclick=e=>{
@@ -172,8 +173,6 @@ function galleryLabels(){
  now.classList.toggle('cn',chosen>=2);now.classList.toggle('long',chosen>=4);
  for(const p of projects){
   const i=p.i,here=i===chosen,name=p[lang];
-  const title=links[i].querySelector('span');if(title.textContent!==name)title.textContent=name;
-  if(here)links[i].setAttribute('aria-current','true');else links[i].removeAttribute('aria-current');
   stops[i].setAttribute('aria-label',fmt(i+1)+' · '+name);stops[i].title=name;
   stops[i].setAttribute('aria-pressed',String(here));
   cards[i].tabIndex=here?0:-1;cards[i].setAttribute('aria-label',(here?t('open')+' · ':'')+name);
@@ -213,13 +212,12 @@ function paintGallery(time){
  if(active||driving||!dimensions)return;
  const dt=prevTime?Math.min(50,Math.max(1,time-prevTime)):16;
  prevTime=time;
- const {w,h,cw}=dimensions,flip=mode==='flip',ch=cw*9/16;
- const change=modeStart&&!reduced.matches?smooth((time-modeStart)/480):1;
+ const {w,h,cw}=dimensions;
  if(!hand?.moving)turn+=(goal-turn)*(reduced.matches?1:1-Math.exp(-dt/100));
  if(Math.abs(goal-turn)<.0008)turn=goal;
  reveal+=(entry-reveal)*(reduced.matches?1:1-Math.exp(-dt/65));
  if(Math.abs(entry-reveal)<.001)reveal=entry;
- const open=reveal*change;
+ const open=reveal;
  work.style.setProperty('--reveal',String(smooth((reveal-.25)/.75)));
  const wing=Math.max(0,(w/(cw*2.09)-1.155)/1.95);
  function bend(q){
@@ -234,39 +232,21 @@ function paintGallery(time){
  for(const {index,delta,dist,spread} of items){
   const a=cards[index],css=a.style;
   css.zIndex=String(100-Math.round(dist*20));
-  if(flip){
-   const step=Math.min(dist,2),side=Math.sign(delta);
-   const y=-side*ch*(Math.sin(Math.min(1.57,step*1.08))*.71+.12*step)*spread;
-   const x=side*cw*(.036*step)*spread;
-   const rx=side*Math.min(82,step*62)*spread;
-   const scale=(.79+.21*spread)*(1-.13*step);
-   css.transform='translate(-50%,-50%) perspective('+(cw*1.86)+'px) translate3d('+x+'px,'+y+'px,0) rotateY(-13deg) rotateZ('+(3.5+side*step*2)+'deg) rotateX('+rx+'deg) scale('+scale+')';
-   css.opacity=String(1-smooth((dist-1.2)/.68));
-   css.pointerEvents=dist<1.56?'auto':'none';
-  }else{
-   const left=bend(delta-.4775),right=bend(delta+.4775);
-   const x=cw*((left+right)*.5*spread+delta*.051*(1-spread));
-   const sy=(1-spread)*.75+spread*(.37+.63*Math.exp(-.55*Math.max(0,dist-.055)**2));
-   const sx=(1-spread)*.75+spread*(right-left)*(drawRibbon?1:1+.11*Math.min(1,dist));
-   const angle=Math.sign(delta)*Math.min(44,dist*37)*spread;
-   const fallback=drawRibbon?'':' perspective('+(cw*2.55)+'px) rotateY('+angle+'deg)';
-   css.transform='translate(-50%,-50%) translateX('+x+'px) scale('+sx+','+sy+')'+fallback;
-   css.opacity='1';css.pointerEvents=dist<2.62?'auto':'none';
-  }
+  const left=bend(delta-.4775),right=bend(delta+.4775);
+  const x=cw*((left+right)*.5*spread+delta*.051*(1-spread));
+  const sy=(1-spread)*.75+spread*(.37+.63*Math.exp(-.55*Math.max(0,dist-.055)**2));
+  const sx=(1-spread)*.75+spread*(right-left)*(drawRibbon?1:1+.11*Math.min(1,dist));
+  const angle=Math.sign(delta)*Math.min(44,dist*37)*spread;
+  const fallback=drawRibbon?'':' perspective('+(cw*2.55)+'px) rotateY('+angle+'deg)';
+  css.transform='translate(-50%,-50%) translateX('+x+'px) scale('+sx+','+sy+')'+fallback;
+  css.opacity='1';css.pointerEvents=dist<2.62?'auto':'none';
  }
- if(!flip&&drawRibbon)drawRibbon(w,h,cw,wing,items);
+ if(drawRibbon)drawRibbon(w,h,cw,wing,items);
  const truck=road.querySelector('svg'),place=wrap(turn);
  truck.style.left=100*(place>count-.5?0:clamp(place/(count-1)))+'%';
  truck.style.opacity=place>count-1&&place<count-.001?String(Math.abs(2*(place-count+1)-1)):'';
- if(change<1||(!hand?.moving&&turn!==goal)||entry!==reveal)schedule();
+ if((!hand?.moving&&turn!==goal)||entry!==reveal)schedule();
 }
-function setStyle(style){
- if(mode===style)return;
- mode=work.dataset.mode=style;modeStart=performance.now();
- $$('[data-style]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===style)));
- dimensions=null;sync();
-}
-$$('[data-style]').forEach(el=>el.onclick=()=>setStyle(el.dataset.style));
 $('#prevWork').onclick=()=>choose(chosen-1);
 $('#nextWork').onclick=()=>choose(chosen+1);
 document.addEventListener('keydown',e=>{
@@ -275,33 +255,31 @@ document.addEventListener('keydown',e=>{
   const r=stage.getBoundingClientRect();
   if(r.top<0||r.bottom>innerHeight)return;
  }
- if(e.target.closest('.view')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
  let i=chosen;
- if(e.key==='ArrowRight'||(mode==='flip'&&e.key==='ArrowDown'))i++;
- else if(e.key==='ArrowLeft'||(mode==='flip'&&e.key==='ArrowUp'))i--;
+ if(e.key==='ArrowRight')i++;
+ else if(e.key==='ArrowLeft')i--;
  else if(e.key==='Home')i=0;
  else if(e.key==='End')i=count-1;
  else return;
  e.preventDefault();choose(i);
- if(indexLinks.contains(e.target))links[chosen].focus({preventScroll:true});
  if(road.contains(e.target))stops[chosen].focus({preventScroll:true});
 });
 stage.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||!dimensions)return;
- const flip=mode==='flip';
- hand={id:e.pointerId,flip,start:flip?e.clientY:e.clientX,other:flip?e.clientX:e.clientY,origin:turn,moving:false};
+ hand={id:e.pointerId,start:e.clientX,other:e.clientY,origin:turn,moving:false};
 });
 stage.addEventListener('pointermove',e=>{
  if(hand?.id!==e.pointerId)return;
  if(!dimensions)return;
- const {flip,start,other,origin}=hand;
- const distance=flip?e.clientY-start:start-e.clientX;
+ const {start,other,origin}=hand;
+ const distance=start-e.clientX;
  if(!hand.moving){
   if(Math.abs(distance)<7)return;
-  if(Math.abs(distance)<Math.abs((flip?e.clientX:e.clientY)-other)){hand=null;return}
+  if(Math.abs(distance)<Math.abs(e.clientY-other)){hand=null;return}
   hand.moving=true;stage.setPointerCapture(e.pointerId);stage.classList.add('grabbing');
  }
- const step=dimensions.cw*(flip ? .42 : .66);
+ const step=dimensions.cw*.66;
  turn=origin+distance/step;schedule();
 });
 function letGo(e){
@@ -320,16 +298,11 @@ stage.addEventListener('click',e=>{if(e.detail&&performance.now()<ignoreClick)e.
 let wheelTotal=0,lastWheel=0,lastStep=-Infinity;
 stage.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey)return;
- const flip=mode==='flip';
  let diff=e.deltaX;
- if(flip||e.shiftKey)diff=Math.abs(diff)>Math.abs(e.deltaY)?diff:e.deltaY;
+ if(e.shiftKey)diff=Math.abs(diff)>Math.abs(e.deltaY)?diff:e.deltaY;
  else if(Math.abs(diff)<Math.abs(e.deltaY))return;
  if(!diff)return;
  const now=performance.now();
- if(flip){
-  const rect=stage.getBoundingClientRect();
-  if(rect.top<0||rect.bottom>innerHeight+10||(chosen===0&&diff<0)||(chosen===count-1&&diff>0))return;
- }
  e.preventDefault();
  if(now-lastWheel>140)wheelTotal=0;
  lastWheel=now;
@@ -351,7 +324,6 @@ function renderText(){
  $('.portrait img').alt=t('name');
  $('.notice').textContent='';
  galleryLabels();
- $('.driveHint').textContent=innerWidth<=800?(lang==='en'?'Drag to drive':'滑动驾驶'):t('steer');
  document.title=(active?active[lang]+' · ':'')+t('name')+' · '+t('role');
  if(active){
   $('#current').textContent=active[lang];
@@ -384,7 +356,28 @@ $('#copyMail').onclick=async()=>{
  }
  $('.notice').textContent=t(ok?'copied':'select');
 };
-let model=null,driving=false,position=0,keys=false;
+let model=null,driving=false,position=0;
+const guide=$('#driveGuide'),launch=$('#launch'),touchDrive=matchMedia('(pointer:coarse), (hover:none)');
+let guided=false;
+function showGuide(){
+ if(!driving||!model||guide.open||launch.open||root.classList.contains('atlas'))return;
+ model.steer(null);
+ guide.showModal();
+ guided=true;
+}
+$('#showGuide').onclick=showGuide;
+guide.querySelector('.dismiss').onclick=()=>guide.close();
+guide.addEventListener('close',()=>{
+ if(driving&&!guide.open)$('#world3d').focus({preventScroll:true});
+});
+guide.addEventListener('click',e=>{
+ if(e.target!==guide)return;
+ const r=guide.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close();
+});
+// A #drive link can open while the planet loader is still modal.
+launch.addEventListener('close',()=>{if(!guided)showGuide()});
+touchDrive.addEventListener('change',()=>{if(driving)driveCopy()});
 const pins=$$('[data-stop]');
 function showStop(n){
  position=n;
@@ -398,11 +391,12 @@ function enterMap(start=0){
  driving=true;root.classList.add('driving');$('#mapUI').hidden=false;$('.pins').hidden=false;
  $('.intro').inert=true;$('.edge').inert=true;
  showStop(start);model?.mode(true,start);driveCopy();$('#world3d').tabIndex=-1;$('#world3d').focus({preventScroll:true});
- scrollTo(0,0)
+ scrollTo(0,0);
+ if(!guided)showGuide();
 }
 function leaveMap(){
  if(!driving)return;
- driving=false;keys=false;root.classList.remove('driving');$('#mapUI').hidden=true;$('.pins').hidden=true;
+ driving=false;if(guide.open)guide.close();root.classList.remove('driving');$('#mapUI').hidden=true;$('.pins').hidden=true;
  $('.intro').inert=false;$('.edge').inert=false;
  model?.mode(false);driveCopy();$('#drive').focus({preventScroll:true})
 }
@@ -414,24 +408,19 @@ const direction=key=>({arrowright:'right',arrowleft:'left',arrowup:'up',arrowdow
 function driveCopy(){
  const atlas=root.classList.contains('atlas');
  $('#atlas span').textContent=t(atlas?'ride':'atlas');
- label($('#world3d'),driving?'driveCanvas':'drag');
+ label($('#world3d'),driving?(touchDrive.matches?'touchCanvas':'driveCanvas'):'drag');
 }
 function mapToggle(){model?.atlas();driveCopy();$('#world3d').focus({preventScroll:true})}
 $('#atlas').onclick=mapToggle;
 addEventListener('keydown',e=>{
- if(!driving||dialog.open||document.getElementById("launch").open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(!driving||guide.open||dialog.open||launch.open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){e.preventDefault();if(root.classList.contains('atlas'))mapToggle();else navigate('#home');return}
  if(e.key.toLowerCase()==='m'){e.preventDefault();if(!e.repeat)mapToggle();return}
  const dir=direction(e.key);
- if(dir){e.preventDefault();if(e.repeat)return;keys=true;if(model){model.steer(dir);driveCopy()}else selectStop(position+(['right','up'].includes(dir)?1:-1));return}
+ if(dir){e.preventDefault();if(e.repeat)return;if(model){model.steer(dir);driveCopy()}else selectStop(position+(['right','up'].includes(dir)?1:-1));return}
  if(e.key==='Enter'&&(e.target===document.body||e.target===$('#world3d'))){e.preventDefault();navigate($('.selectedProject').hash)}
 });
 addEventListener('keyup',e=>{const d=direction(e.key);if(d&&driving)model?.steer(d,false)});
-for(const b of document.querySelectorAll('.pilot button')){
- const d=b.dataset.move;
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('held');model?.steer(d);driveCopy()};
- b.onlostpointercapture=()=>{b.classList.remove('held');model?.steer(d,false)};
-}
 function initScene(){
  try{
   model=window.initIsland?.({lang:()=>lang,image:i=>thumbs[i],name:i=>projects[i][lang],select:showStop,start:i=>{position=i;navigate('#drive')},open:i=>navigate('#project/'+projects[i].id)});
@@ -525,7 +514,7 @@ addEventListener('popstate',()=>route(false,true));
 addEventListener('scroll',sync,{passive:true});
 addEventListener('resize',()=>{if(driving)renderText();if(innerWidth>800&&!$('#mobileNav').hidden)toggleMenu(false);sync()});
 addEventListener('keydown',e=>{
- if(e.key!=='Escape'||dialog.open)return;
+ if(e.key!=='Escape'||dialog.open||guide.open)return;
  if(e.defaultPrevented)return;if(!$('#mobileNav').hidden){toggleMenu(false);$('#hamb').focus()}else if(active){if(zoom)$('#resize').click();else navigate('#work')}
 });
 // The pass hangs from the top edge. Dragging moves the pendulum, tapping flips the card.

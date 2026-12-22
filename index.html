@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ddede2"><meta name="robots" content="noindex,nofollow">
 <title>陈璟昂 · UI 与体验设计</title>
-<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="design.css?v=drive2">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -29,6 +29,17 @@
 <symbol id="spark" viewBox="0 0 80 80"><path fill="currentColor" stroke="none" d="M39 0h2c3 23 14 35 39 39v2C55 45 44 56 41 80h-2C35 56 24 45 0 41v-2C24 35 35 23 39 0Z"/></symbol>
 <symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 10L21 15M16 15L21 10"/></symbol>
 <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8.5Q20 12 16 15.5M18.5 5.5Q25 12 18.5 18.5"/></symbol>
+<g id="guideRover">      <g id="carBody">
+       <path d="M-17-14L-22-48M-22-48L-40-44-21-39Z" fill="#f14939" stroke-width="2"/>
+       <path d="M-25-4V-28Q-25-31-21-31H9L20-19 27-18 29-7 26-4Z" fill="#ff7843" stroke-width="2.3"/>
+       <path d="M-25-16V-29L-21-31H10L20-18V-16Z" fill="#fff6d7"/><path d="M-19-27H-6V-20H-19ZM-1-27H8L14-20H-1Z" fill="#493a55"/>
+       <path d="M-18-35H6V-31H-18Z" fill="#7a8bc6"/><path d="M-10-35V-31M-2-35V-31"/>
+       <path d="M-29-19H-25V-8H-29Z" fill="#302c46"/><path d="M24-14H29V-10H24Z" fill="#ffec7c"/>
+      </g>
+      <g fill="#322943"><circle cx="-15" cy="-5" r="7.4"/><circle cx="17" cy="-5" r="7.4"/></g>
+      <g fill="#ffdd8e"><circle cx="-15" cy="-5" r="3.9"/><circle cx="17" cy="-5" r="3.9"/></g>
+      <path d="M-34-10H-50M-39-16H-59M-37-22H-47"/></g>
+<g id="finger"><path d="m8 28-6-10q-1-4 3-3l4 4V5a2.5 2.5 0 0 1 5 0v8l3-1 3 2 3-.1q4 1 4 5l-2 9Z" fill="#ffad73"/></g>
 </defs></svg>
 <audio id="score" loop preload="none" src="art/orbital-postcard.m4a"></audio>
 <dialog id="launch" aria-labelledby="launchLabel">
@@ -90,16 +101,7 @@
      </g>
      <circle cx="220" cy="220" r="136" stroke-width="2.2"/>
      <g id="miniCar" transform="translate(220 52)">
-      <g id="carBody">
-       <path d="M-17-14L-22-48M-22-48L-40-44-21-39Z" fill="#f14939" stroke-width="2"/>
-       <path d="M-25-4V-28Q-25-31-21-31H9L20-19 27-18 29-7 26-4Z" fill="#ff7843" stroke-width="2.3"/>
-       <path d="M-25-16V-29L-21-31H10L20-18V-16Z" fill="#fff6d7"/><path d="M-19-27H-6V-20H-19ZM-1-27H8L14-20H-1Z" fill="#493a55"/>
-       <path d="M-18-35H6V-31H-18Z" fill="#7a8bc6"/><path d="M-10-35V-31M-2-35V-31"/>
-       <path d="M-29-19H-25V-8H-29Z" fill="#302c46"/><path d="M24-14H29V-10H24Z" fill="#ffec7c"/>
-      </g>
-      <g fill="#322943"><circle cx="-15" cy="-5" r="7.4"/><circle cx="17" cy="-5" r="7.4"/></g>
-      <g fill="#ffdd8e"><circle cx="-15" cy="-5" r="3.9"/><circle cx="17" cy="-5" r="3.9"/></g>
-      <path d="M-34-10H-50M-39-16H-59M-37-22H-47"/>
+      <use href="#guideRover"/>
      </g>
     </g>
    </svg>
@@ -141,28 +143,25 @@
  <div class="edge">
  <a href="#work" class="scroll"><svg><use href="#down"/></svg><span>SCROLL</span></a>
  <div class="orbit"><svg><use href="#rotate"/></svg><span data-i="drag"></span><button id="homeCam" data-label="resetCam"><svg><use href="#computer"/></svg></button></div></div>
- <div id="mapUI" hidden><button type="button" class="soundButton" aria-label="开启音乐" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button>
-  <button id="exit"><svg class="backArrow"><use href="#right"/></svg><span data-i="leave"></span></button>
-  <button id="atlas" aria-pressed="false"><svg><use href="#computer"/></svg><span data-i="atlas">星球地图</span></button>
- <div class="pilot"><button data-move="left" data-label="left"><svg class="backArrow"><use href="#right"/></svg></button><button data-move="right" data-label="right"><svg><use href="#right"/></svg></button><button data-move="down" data-label="reverse"><svg><use href="#down"/></svg></button><button data-move="up" data-label="forward"><svg class="backArrow"><use href="#down"/></svg></button></div>
- <span class="driveHint" data-i="steer"></span>
+ <div id="mapUI" hidden>
+  <div class="driveTools">
+   <button id="exit"><svg class="backArrow"><use href="#right"/></svg><span data-i="leave"></span></button>
+   <button type="button" id="showGuide" data-label="guideTitle" aria-haspopup="dialog" aria-controls="driveGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8.2a4.25 4.25 0 1 1 6.5 3.7Q12 13.1 12 15" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="19.1" r="1.55" fill="currentColor" stroke="none"/></svg></button>
+   <button type="button" class="soundButton" aria-label="开启音乐" aria-pressed="false"><svg aria-hidden="true"><use href="#soundOff"/></svg></button>
+   <button id="atlas" aria-pressed="false"><svg><use href="#computer"/></svg><span data-i="atlas">星球地图</span></button>
+  </div>
   <div class="dock"><button class="prev" data-label="prev"><svg class="backArrow"><use href="#right"/></svg></button><a class="selectedProject" href="#project/reelshort"><img alt=""><span><small></small><b aria-live="polite"></b></span></a><button class="forward" data-label="next"><svg><use href="#right"/></svg></button></div>
  </div>
 </section>
-<section id="work" aria-labelledby="workTitle" data-mode="orbit">
+<section id="work" aria-labelledby="workTitle">
  <svg class="horizon" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--paper)" stroke="none" d="M0 59Q720 -48 1440 59v2H0Z"/><path d="M0 59Q720 -48 1440 59" vector-effect="non-scaling-stroke"/></svg>
  <div class="sectionHead">
   <h2 id="workTitle"><span data-i="selected">精选作品</span><sup>06</sup></h2>
-  <div class="view">
-   <button data-style="orbit" data-label="orbit" aria-pressed="true" aria-controls="gallery"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="8.5" y="4" width="11" height="16" rx="1.8"/><path d="M5.7 5.7 2 7v10l3.7 1.3M22.3 5.7 26 7v10l-3.7 1.3"/></svg></button>
-   <button data-style="flip" data-label="flip" aria-pressed="false" aria-controls="gallery"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="5" y="6.6" width="18" height="10.8" rx="1.8"/><path d="M7 3h14M7 21h14"/></svg></button>
-  </div>
  </div>
  <div id="gallery">
   <div id="projects" role="group" aria-labelledby="workTitle">
    <canvas id="ribbon" aria-hidden="true"></canvas>
   </div>
-  <div class="workIndex"></div>
   <div class="galleryBar">
    <button id="prevWork" data-label="prev"><svg class="backArrow" aria-hidden="true"><use href="#right"/></svg></button>
    <a id="workNow" href="#project/reelshort"><h3 aria-live="polite" aria-atomic="true"></h3></a>
@@ -227,6 +226,45 @@
  <a id="visitMobile" href="https://berber810.github.io/una-website/" class="plain" target="_blank" rel="noopener" hidden><span data-i="live"></span></a>
  <div class="nextline"><a href="#work"><svg class="backArrow"><use href="#right"/></svg><span data-i="back"></span></a><a id="next" href="#work"><small data-i="next"></small><b></b><svg><use href="#right"/></svg></a></div>
 </section>
+<dialog id="driveGuide" aria-labelledby="guideTitle" aria-describedby="controlSteps">
+ <form method="dialog">
+  <div class="guideSky">
+   <h2 id="guideTitle" data-i="guideTitle">驾驶指南</h2>
+   <svg aria-hidden="true" viewBox="0 0 460 113" stroke-linejoin="round" stroke-linecap="round" preserveAspectRatio="xMidYMax meet">
+    <defs><pattern id="sandPrint" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="#8e4854" stroke-width="1.6"/></pattern></defs>
+    <g stroke-width="1.5">
+     <circle cx="336" cy="65" r="47" fill="#ffdf80"/>
+     <path d="M291 54Q305 59 325 46T368 33M302 42Q310 44 320 39" stroke="#ffac51" stroke-width="4.5" fill="none"/>
+     <path d="M209 71h26q5-8 15-7 9-13 19-4 10-3 15 5l29 5Z" fill="#fffcdf" stroke-width="1.3"/>
+     <path d="M0 94Q70 81 158 92T278 85L303 71 318 72 321 85 367 81 388 59 406 59 408 73 417 73 420 86 460 74V114H0Z" fill="#fc9166"/>
+     <path d="m376 81 12-22h18l-6 8-5 16M408 74l10-1-4 16-10-2" fill="#c86356"/>
+     <path d="M0 100Q76 88 133 100C222 118 274 62 388 80Q432 85 460 96V115H0Z" fill="#ffb165"/>
+     <path d="M159 112Q251 76 346 81C259 84 228 111 206 115Z" fill="#fff2bd" stroke="none"/>
+     <path d="M283 112Q344 84 390 90L460 104V115Z" fill="#fa774b"/>
+     <path d="M333 112Q398 83 460 106V115Z" fill="url(#sandPrint)" stroke="none"/>
+     <path d="m34 104 18-2m6 1 6-1m202-5 14-2m2 4 8-1m108-4 14 3m-18-31 9 1" stroke-width="1.3"/>
+     <g transform="translate(335 75) rotate(-5) scale(1.08)"><use href="#guideRover"/></g>
+     <path d="M238 18q.5 9 9 10-8.5.5-9 10-.5-9.5-9-10 8.5-1 9-10Z" fill="#fffcdf" stroke-width="1.3"/>
+     <path d="M272 38v10m-5-5h10M29 19v7m-3.5-3.5h7" stroke="#fff9d9" stroke-width="2.7"/>
+    </g>
+   </svg>
+  </div>
+  <button type="button" class="dismiss" data-label="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div id="controlSteps">
+   <div class="driveKeys">
+    <p><span class="keycaps"><kbd>↑</kbd><kbd>↓</kbd></span><span data-i="throttle"></span></p>
+    <p><span class="keycaps"><kbd>←</kbd><kbd>→</kbd></span><span data-i="steering"></span></p>
+    <p><span class="keycaps"><kbd>Enter</kbd></span><span data-i="openStop"></span></p>
+   </div>
+   <div class="driveTouch">
+    <p><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M9 5v30M4 10l5-5 5 5M4 30l5 5 5-5"/><use href="#finger" x="11" y="4"/></svg><span data-i="swipeDrive"></span></p>
+    <p><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 6h32M9 1 4 6l5 5M31 1l5 5-5 5"/><use href="#finger" x="6" y="9"/></svg><span data-i="swipeTurn"></span></p>
+    <p><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="4" y="3" width="32" height="21" rx="3" fill="#a7e1ce"/><circle cx="17" cy="13" r="5" fill="#fff9de"/><use href="#finger" x="8" y="9"/></svg><span data-i="tapStop"></span></p>
+   </div>
+  </div>
+  <button type="submit" id="startDrive" autofocus data-i="startDrive">出发</button>
+ </form>
+</dialog>
 <dialog id="reach" aria-labelledby="hello"><form method="dialog"><button class="dismiss" data-label="close"><svg><use href="#close"/></svg></button></form><h2 id="hello" data-i="contact"></h2><div class="mail"><a href="mailto:15875406592@163.com">15875406592@163.com</a><button id="copyMail" data-label="copy"><svg><use href="#copy"/></svg></button></div><a class="plain" href="mailto:15875406592@163.com"><span data-i="send"></span></a><span class="notice" role="status"></span></dialog>
 <div id="planetPointer" aria-hidden="true" hidden>
  <span class="comet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -242,7 +280,7 @@
  </svg>
 </div>
 <script src="covers.js"></script>
-<script src="island.min.js"></script>
-<script src="app.js"></script>
+<script src="island.min.js?v=drive2"></script>
+<script src="app.js?v=drive2"></script>
 </body></html>
 
